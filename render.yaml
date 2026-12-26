@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: tg-userbot-factory
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python bot.py
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.7
+      - key: TZ_NAME
+        value: Asia/Tashkent
+      - key: DATA_DIR
+        value: .
